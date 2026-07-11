@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRON VALLEY — Where Strength Meets Grit</title>
+  <meta name="description" content="Iron Valley Gym. Premium fitness training with world-class equipment, expert trainers, and a community that pushes you beyond your limits." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11/dist/motion.js"></script>
+  <style>
+    :root {
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --orange-glow: rgba(249, 115, 22, .35);
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #141414;
+      --bg-card: #1c1c1c;
+      --bg-card-hover: #252525;
+      --border-color: #2a2a2a;
+      --text-primary: #fafafa;
+      --text-secondary: #a3a3a3;
+      --text-muted: #6b6b6b;
+      --font-heading: 'Anton', sans-serif;
+      --font-alt-heading: 'Bebas Neue', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--orange); color: #000; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+
+    /* ── Navbar ── */
+    .nav-scrolled {
+      background: rgba(10,10,10,.92) !important;
+      backdrop-filter: blur(16px) !important;
+      border-bottom: 1px solid var(--border-color) !important;
+      box-shadow: 0 4px 30px rgba(0,0,0,.4);
+    }
+
+    /* ── Hero ── */
+    #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,10,.3) 0%, rgba(10,10,10,.1) 40%, rgba(10,10,10,.8) 80%, var(--bg-primary) 100%);
+    }
+    .hero-glow {
+      position: absolute; top: 20%; left: 50%; transform: translate(-50%,-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(249,115,22,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── Shimmer Button ── */
+    .btn-shimmer {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--orange-dark), var(--orange), var(--orange-dark));
+      background-size: 200% 100%;
+      animation: shimmer-btn 3s ease-in-out infinite;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-shimmer:hover { transform: scale(1.04); box-shadow: 0 0 40px var(--orange-glow); }
+    @keyframes shimmer-btn { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,.2);
+      background: transparent;
+      transition: all .3s ease;
+    }
+    .btn-outline:hover { border-color: var(--orange); background: rgba(249,115,22,.08); }
+
+    /* ── Animated Gradient Text ── */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--orange), #fbbf24, var(--orange), #f97316);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: grad-shift 4s ease-in-out infinite;
+    }
+    @keyframes grad-shift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    /* ── Statistics Ticker ── */
+
+    /* ── Marquee ── */
+    .marquee-track {
+      display: flex; gap: 2rem;
+      animation: marquee-scroll 30s linear infinite;
+      width: max-content;
+    }
+    .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── Section Divider ── */
+    .section-divider {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, var(--orange), #fbbf24);
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Cards ── */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      transition: all .35s ease;
+    }
+    .glass-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(249,115,22,.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(249,115,22,.08);
+    }
+
+    /* ── Border Beam (CSS version) ── */
+    .beam-card { position: relative; }
+    .beam-card::before {
+      content: ''; position: absolute; inset: -1px; z-index: -1;
+      border-radius: inherit;
+      background: conic-gradient(from var(--angle, 0deg), transparent 0deg, var(--orange) 90deg, transparent 180deg, #fbbf24 270deg, transparent 360deg);
+      animation: beam-spin 4s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 1px;
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+    .beam-card:hover::before { opacity: 1; }
+    @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    @keyframes beam-spin { to { --angle: 360deg; } }
+
+    /* ── Pricing Highlight ── */
+    .pricing-popular {
+      background: linear-gradient(135deg, rgba(249,115,22,.1), rgba(251,191,36,.05));
+      border: 1.5px solid var(--orange);
+      transform: scale(1.03);
+    }
+
+    /* ── Scroll Progress ── */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--orange), #fbbf24);
+      z-index: 9999;
+      transition: width .1s linear;
+    }
+
+    /* ── Responsive tweaks ── */
+    @media (max-width: 768px) {
+      .pricing-popular { transform: none; }
+    }
+
+    /* ── Smooth cursor glow ── */
+    #cursor-glow {
+      position: fixed; width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249,115,22,.04) 0%, transparent 70%);
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: left .3s ease, top .3s ease;
+    }
+
+    /* ── Floating Badges ── */
+    .floating-badge {
+      position: absolute;
+      background: rgba(28,28,28,.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: .75rem;
+      padding: .5rem 1rem;
+      font-size: .8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+      animation: badge-float 3s ease-in-out infinite;
+      z-index: 5;
+      white-space: nowrap;
+    }
+    .floating-badge:nth-child(2) { animation-delay: -1.5s; }
+    .floating-badge:nth-child(3) { animation-delay: -0.75s; }
+    @keyframes badge-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    /* ── Live Counter ── */
+    .live-counter {
+      position: absolute; bottom: 2rem; right: 2rem;
+      display: flex; align-items: center; gap: .5rem;
+      padding: .5rem 1rem;
+      background: rgba(28,28,28,.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      font-size: .8125rem;
+      color: var(--text-secondary);
+      z-index: 10;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e;
+      animation: pulse-dot 2s ease-in-out infinite;
+      box-shadow: 0 0 8px rgba(34,197,94,.4);
+    }
+    @keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+    /* ── Word Rotate ── */
+    .word-rotate-container {
+      display: inline-block;
+      perspective: 300px;
+    }
+    .word-rotate-item {
+      animation: wordCycle 8s ease-in-out infinite;
+    }
+    @keyframes wordCycle {
+      0%, 25% { transform: translateY(0); opacity: 1; }
+      30%, 45% { transform: translateY(-10px); opacity: 0; }
+      50%, 75% { transform: translateY(-20px); opacity: 0; }
+      80%, 100% { transform: translateY(0); opacity: 0; }
+    }
+
+    /* ── Image placeholders (gradient fallbacks) ── */
+    .img-placeholder {
+      background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: .85rem;
+      overflow: hidden;
+    }
+    .img-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── Lazy blur-up ── */
+    .blur-load { position: relative; }
+    .blur-load.loaded img { opacity: 1; }
+    .blur-load img {
+      opacity: 0; transition: opacity .4s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══ Scroll Progress ═══ -->
+  <div id="scroll-progress"></div>
+
+  <!-- ═══ Cursor Glow ═══ -->
+  <div id="cursor-glow"></div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 px-4 md:px-8 transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex items-center justify-between h-16 md:h-20">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="text-2xl font-bold tracking-tight" style="font-family:var(--font-heading)">
+          IRON<span class="text-orange-500">VALLEY</span>
+        </span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#classes" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Classes</a>
+        <a href="#trainers" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Trainers</a>
+        <a href="#schedule" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Schedule</a>
+        <a href="#pricing" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Pricing</a>
+        <a href="#testimonials" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Testimonials</a>
+      </div>
+      <a href="#cta" class="btn-shimmer px-5 py-2.5 rounded-full text-sm font-bold text-black tracking-wide">
+        JOIN NOW
+      </a>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="hero-glow"></div>
+    <canvas id="hero-canvas"></canvas>
+
+    <!-- BG blend: left is dark, right warms into the cutout -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a] to-orange-500/[0.12] pointer-events-none z-[1]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 pt-24 pb-16 w-full">
+      <div class="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+        <!-- Left: Text Content -->
+        <div class="max-w-xl">
+          <div class="flex items-center gap-2 mb-6" data-animate="fade-up">
+            <span class="h-px w-8 bg-orange-500"></span>
+            <span class="text-sm font-semibold uppercase tracking-[.2em] text-orange-400">Premium Fitness Studio</span>
+          </div>
+
+          <h1 class="text-6xl sm:text-7xl md:text-8xl lg:text-8xl xl:text-9xl font-bold leading-[.85] tracking-tighter mb-6" style="font-family:var(--font-heading)" data-animate="fade-up">
+            FORGE YOUR<br />
+            <span class="gradient-text">BEST SELF</span>
+          </h1>
+
+          <p class="text-lg md:text-xl text-gray-400 max-w-xl mb-10 leading-relaxed" data-animate="fade-up" data-delay="100">
+            World-class equipment. Elite trainers. A community that doesn't quit.
+            At Iron Valley, every rep brings you closer to who you're meant to be.
+          </p>
+
+          <div class="flex flex-wrap gap-4" data-animate="fade-up" data-delay="200">
+            <a href="#cta" class="btn-shimmer px-8 py-4 rounded-full text-base font-bold text-black tracking-wide">
+              START YOUR JOURNEY
+            </a>
+            <a href="#classes" class="btn-outline px-8 py-4 rounded-full text-base font-medium text-white tracking-wide">
+              EXPLORE CLASSES
+            </a>
+          </div>
+
+          <div class="flex items-center gap-6 mt-12 text-sm text-gray-500" data-animate="fade-up" data-delay="300">
+            <div class="flex -space-x-2">
+              <div class="w-8 h-8 rounded-full border-2 border-[#0a0a0a] img-placeholder overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=64&h=64&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div class="w-8 h-8 rounded-full border-2 border-[#0a0a0a] img-placeholder overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=64&h=64&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div class="w-8 h-8 rounded-full border-2 border-[#0a0a0a] img-placeholder overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=64&h=64&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div class="w-8 h-8 rounded-full border-2 border-[#0a0a0a] img-placeholder overflow-hidden flex items-center justify-center bg-orange-500 text-black text-[10px] font-bold">
+                +2k
+              </div>
+            </div>
+            <span><strong class="text-white">2,400+</strong> members and growing</span>
+          </div>
+        </div>
+
+        <!-- Right: Visual -->
+        <div class="hidden lg:block relative h-full" style="min-height:80vh;">
+          <!-- Glow orb centered -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+          <!-- Image centered vertically -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="relative w-full flex flex-col items-center justify-center">
+              <img src="Asserts/pngwing.com%20(7).png" alt=""
+                   class="relative h-auto" style="width:700px; max-width:90vw;"
+                   style="filter: drop-shadow(0 0 120px rgba(249,115,22,.3)) drop-shadow(0 -20px 80px rgba(249,115,22,.15));" />
+            </div>
+          </div>
+
+          <!-- Floating badges -->
+          <div class="floating-badge" style="top:12%;right:5%;">
+            <span class="w-5 h-5 rounded-full bg-orange-500 flex items-center justify-center text-black text-xs font-bold">★</span>
+            Best Gym 2025
+          </div>
+          <div class="floating-badge" style="top:45%;left:-5%;animation-delay:-1.5s;">
+            <span class="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-xs">✓</span>
+            24/7 Access
+          </div>
+          <div class="floating-badge" style="bottom:18%;right:8%;animation-delay:-0.75s;">
+            <span class="w-5 h-5 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 text-xs">🔥</span>
+            Free Trial
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Counter -->
+    <div class="live-counter" data-animate="fade-up" data-delay="600">
+      <span class="live-dot"></span>
+      <span><strong class="text-white">247</strong> training right now</span>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+      <span class="text-xs uppercase tracking-[.2em] text-gray-600">Scroll</span>
+      <div class="w-px h-8 bg-gradient-to-b from-orange-500 to-transparent animate-bounce"></div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS BAR ═══ -->
+  <section class="relative border-y border-[#1f1f1f] bg-[#0c0c0c]">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center" data-animate="fade-up">
+          <span class="text-4xl md:text-5xl font-bold text-white tabular-nums" style="font-family:var(--font-heading)" data-count="12000">0</span>
+          <p class="text-sm text-gray-500 mt-1 uppercase tracking-wider">Sq Ft Arena</p>
+        </div>
+        <div class="text-center" data-animate="fade-up" data-delay="100">
+          <span class="text-4xl md:text-5xl font-bold text-white tabular-nums" style="font-family:var(--font-heading)" data-count="2400">0</span>
+          <p class="text-sm text-gray-500 mt-1 uppercase tracking-wider">Active Members</p>
+        </div>
+        <div class="text-center" data-animate="fade-up" data-delay="200">
+          <span class="text-4xl md:text-5xl font-bold text-white tabular-nums" style="font-family:var(--font-heading)" data-count="50">0</span>
+          <p class="text-sm text-gray-500 mt-1 uppercase tracking-wider">Expert Trainers</p>
+        </div>
+        <div class="text-center" data-animate="fade-up" data-delay="300">
+          <span class="text-4xl md:text-5xl font-bold text-orange-500 tabular-nums" style="font-family:var(--font-heading)" data-count="99">0</span>
+          <p class="text-sm text-gray-500 mt-1 uppercase tracking-wider">Satisfaction %</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CLASSES ═══ -->
+  <section id="classes" class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-16" data-animate="fade-up">
+        <div class="section-divider mx-auto"></div>
+        <h2 class="text-5xl md:text-7xl font-bold tracking-tight mb-4" style="font-family:var(--font-heading)">
+          ELITE <span class="gradient-text">CLASSES</span>
+        </h2>
+        <p class="text-gray-500 max-w-lg mx-auto text-lg">
+          From explosive HIIT to precise strength training — every class is designed to push boundaries.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Class 1 -->
+        <div class="glass-card p-6 beam-card group" data-animate="fade-up">
+          <div class="img-placeholder w-full aspect-[4/3] rounded-lg mb-5 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=450&fit=crop" alt="CrossFit training" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-orange-500 bg-orange-500/10 px-3 py-1 rounded-full">HIIT</span>
+            <span class="text-xs text-gray-600">• 45 min</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Beast Mode</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">High-intensity functional training combining weightlifting, cardio, and bodyweight exercises.</p>
+          <a href="#" class="text-sm font-semibold text-orange-500 hover:text-orange-400 transition-colors">Learn more →</a>
+        </div>
+
+        <!-- Class 2 -->
+        <div class="glass-card p-6 beam-card group" data-animate="fade-up" data-delay="100">
+          <div class="img-placeholder w-full aspect-[4/3] rounded-lg mb-5 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=450&fit=crop" alt="Strength training" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-orange-500 bg-orange-500/10 px-3 py-1 rounded-full">Strength</span>
+            <span class="text-xs text-gray-600">• 60 min</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Iron Will</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Pure strength training focused on compound lifts, progressive overload, and raw power development.</p>
+          <a href="#" class="text-sm font-semibold text-orange-500 hover:text-orange-400 transition-colors">Learn more →</a>
+        </div>
+
+        <!-- Class 3 -->
+        <div class="glass-card p-6 beam-card group" data-animate="fade-up" data-delay="200">
+          <div class="img-placeholder w-full aspect-[4/3] rounded-lg mb-5 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?w=600&h=450&fit=crop" alt="Boxing class" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-orange-500 bg-orange-500/10 px-3 py-1 rounded-full">Combat</span>
+            <span class="text-xs text-gray-600">• 50 min</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Warrior Spirit</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Boxing & kickboxing fusion that builds agility, cardiovascular endurance, and explosive power.</p>
+          <a href="#" class="text-sm font-semibold text-orange-500 hover:text-orange-400 transition-colors">Learn more →</a>
+        </div>
+
+        <!-- Class 4 -->
+        <div class="glass-card p-6 beam-card group" data-animate="fade-up" data-delay="100">
+          <div class="img-placeholder w-full aspect-[4/3] rounded-lg mb-5 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=600&h=450&fit=crop" alt="Yoga class" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-orange-500 bg-orange-500/10 px-3 py-1 rounded-full">Mind & Body</span>
+            <span class="text-xs text-gray-600">• 60 min</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Flow State</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Power yoga and mobility work designed to improve flexibility, core strength, and mental focus.</p>
+          <a href="#" class="text-sm font-semibold text-orange-500 hover:text-orange-400 transition-colors">Learn more →</a>
+        </div>
+
+        <!-- Class 5 -->
+        <div class="glass-card p-6 beam-card group" data-animate="fade-up" data-delay="200">
+          <div class="img-placeholder w-full aspect-[4/3] rounded-lg mb-5 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=600&h=450&fit=crop" alt="Cardio class" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-orange-500 bg-orange-500/10 px-3 py-1 rounded-full">Cardio</span>
+            <span class="text-xs text-gray-600">• 45 min</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Inferno</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Heart-pumping metabolic conditioning that torches calories and builds elite cardiovascular endurance.</p>
+          <a href="#" class="text-sm font-semibold text-orange-500 hover:text-orange-400 transition-colors">Learn more →</a>
+        </div>
+
+        <!-- Class 6 -->
+        <div class="glass-card p-6 beam-card group" data-animate="fade-up" data-delay="300">
+          <div class="img-placeholder w-full aspect-[4/3] rounded-lg mb-5 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&h=450&fit=crop" alt="Recovery" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-orange-500 bg-orange-500/10 px-3 py-1 rounded-full">Recovery</span>
+            <span class="text-xs text-gray-600">• 30 min</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Rebuild</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Guided recovery sessions focusing on mobility, stretching, and injury prevention techniques.</p>
+          <a href="#" class="text-sm font-semibold text-orange-500 hover:text-orange-400 transition-colors">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRAINERS ═══ -->
+  <section id="trainers" class="py-20 md:py-28 bg-[#0c0c0c] border-y border-[#1f1f1f]">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-16" data-animate="fade-up">
+        <div class="section-divider mx-auto"></div>
+        <h2 class="text-5xl md:text-7xl font-bold tracking-tight mb-4" style="font-family:var(--font-heading)">
+          WORLD-CLASS <span class="gradient-text">TRAINERS</span>
+        </h2>
+        <p class="text-gray-500 max-w-lg mx-auto text-lg">
+          Our coaches bring elite experience, Olympic credentials, and a relentless passion for your progress.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Trainer 1 -->
+        <div class="glass-card overflow-hidden group" data-animate="fade-up">
+          <div class="img-placeholder w-full aspect-[3/4] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400&h=533&fit=crop&crop=face" alt="Coach Marcus" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-bold">Marcus Steel</h3>
+            <p class="text-orange-500 text-sm font-medium mb-2">Head Coach — Strength</p>
+            <p class="text-gray-500 text-xs leading-relaxed">Former national powerlifting champion. 12+ years transforming athletes.</p>
+          </div>
+        </div>
+
+        <!-- Trainer 2 -->
+        <div class="glass-card overflow-hidden group" data-animate="fade-up" data-delay="100">
+          <div class="img-placeholder w-full aspect-[3/4] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&h=533&fit=crop&crop=face" alt="Coach Aria" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-bold">Aria Chen</h3>
+            <p class="text-orange-500 text-sm font-medium mb-2">Head Coach — HIIT & Conditioning</p>
+            <p class="text-gray-500 text-xs leading-relaxed">CrossFit Games competitor. Specializes in metabolic conditioning and agility.</p>
+          </div>
+        </div>
+
+        <!-- Trainer 3 -->
+        <div class="glass-card overflow-hidden group" data-animate="fade-up" data-delay="200">
+          <div class="img-placeholder w-full aspect-[3/4] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&h=533&fit=crop&crop=face" alt="Coach Diego" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-bold">Diego Ramirez</h3>
+            <p class="text-orange-500 text-sm font-medium mb-2">Combat & Boxing Coach</p>
+            <p class="text-gray-500 text-xs leading-relaxed">Professional boxer with 8 years of coaching experience. 22-0 amateur record.</p>
+          </div>
+        </div>
+
+        <!-- Trainer 4 -->
+        <div class="glass-card overflow-hidden group" data-animate="fade-up" data-delay="300">
+          <div class="img-placeholder w-full aspect-[3/4] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=533&fit=crop&crop=face" alt="Coach Sarah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-bold">Sarah Mitchell</h3>
+            <p class="text-orange-500 text-sm font-medium mb-2">Yoga & Mobility Coach</p>
+            <p class="text-gray-500 text-xs leading-relaxed">500-RYT certified. Blends power yoga with functional mobility training.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SCHEDULE ═══ -->
+  <section id="schedule" class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-16" data-animate="fade-up">
+        <div class="section-divider mx-auto"></div>
+        <h2 class="text-5xl md:text-7xl font-bold tracking-tight mb-4" style="font-family:var(--font-heading)">
+          THIS WEEK'S <span class="gradient-text">SCHEDULE</span>
+        </h2>
+        <p class="text-gray-500 max-w-lg mx-auto text-lg">
+          Plan your week. Every day, every hour — we've got a class waiting for you.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto" data-animate="fade-up">
+        <table class="w-full min-w-[600px] border-collapse">
+          <thead>
+            <tr class="border-b border-[#2a2a2a] text-left">
+              <th class="pb-3 pr-4 text-xs font-semibold uppercase tracking-widest text-gray-500">Time</th>
+              <th class="pb-3 pr-4 text-xs font-semibold uppercase tracking-widest text-gray-500">Mon</th>
+              <th class="pb-3 pr-4 text-xs font-semibold uppercase tracking-widest text-gray-500">Tue</th>
+              <th class="pb-3 pr-4 text-xs font-semibold uppercase tracking-widest text-gray-500">Wed</th>
+              <th class="pb-3 pr-4 text-xs font-semibold uppercase tracking-widest text-gray-500">Thu</th>
+              <th class="pb-3 pr-4 text-xs font-semibold uppercase tracking-widest text-gray-500">Fri</th>
+              <th class="pb-3 text-xs font-semibold uppercase tracking-widest text-gray-500">Sat</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm">
+            <tr class="border-b border-[#1f1f1f]">
+              <td class="py-4 pr-4 text-gray-400 font-medium">6:00 AM</td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Beast Mode</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Iron Will</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Beast Mode</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Iron Will</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Beast Mode</span></td>
+              <td class="py-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Inferno</span></td>
+            </tr>
+            <tr class="border-b border-[#1f1f1f]">
+              <td class="py-4 pr-4 text-gray-400 font-medium">7:30 AM</td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Flow State</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Warrior Spirit</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Flow State</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Warrior Spirit</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Flow State</span></td>
+              <td class="py-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Rebuild</span></td>
+            </tr>
+            <tr class="border-b border-[#1f1f1f]">
+              <td class="py-4 pr-4 text-gray-400 font-medium">12:00 PM</td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Iron Will</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Inferno</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Iron Will</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Inferno</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Iron Will</span></td>
+              <td class="py-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Warrior Spirit</span></td>
+            </tr>
+            <tr class="border-b border-[#1f1f1f]">
+              <td class="py-4 pr-4 text-gray-400 font-medium">5:30 PM</td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Warrior Spirit</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Beast Mode</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Warrior Spirit</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Beast Mode</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Warrior Spirit</span></td>
+              <td class="py-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">—</span></td>
+            </tr>
+            <tr>
+              <td class="py-4 pr-4 text-gray-400 font-medium">7:00 PM</td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Inferno</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Flow State</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Inferno</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Flow State</span></td>
+              <td class="py-4 pr-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">Inferno</span></td>
+              <td class="py-4"><span class="bg-orange-500/10 text-orange-400 text-xs font-semibold px-3 py-1.5 rounded-full">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TESTIMONIALS MARQUEE ═══ -->
+  <section id="testimonials" class="py-20 md:py-28 bg-[#0c0c0c] border-y border-[#1f1f1f] overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 mb-12">
+      <div class="text-center" data-animate="fade-up">
+        <div class="section-divider mx-auto"></div>
+        <h2 class="text-5xl md:text-7xl font-bold tracking-tight mb-4" style="font-family:var(--font-heading)">
+          MEMBER <span class="gradient-text">RESULTS</span>
+        </h2>
+        <p class="text-gray-500 max-w-lg mx-auto text-lg">
+          Real transformations. Real people. The proof is in the progress.
+        </p>
+      </div>
+    </div>
+
+    <div class="marquee-wrapper relative" data-animate="fade-up">
+      <div class="marquee-track">
+        <!-- Row 1 -->
+        <div class="glass-card p-6 w-72 shrink-0">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full img-placeholder overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p class="font-semibold text-sm">James K.</p>
+              <p class="text-xs text-gray-600">Member since 2024</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">"Lost 30 lbs in 4 months. The trainers here don't just coach — they transform lives. Best decision I ever made."</p>
+        </div>
+        <div class="glass-card p-6 w-72 shrink-0">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full img-placeholder overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p class="font-semibold text-sm">Priya M.</p>
+              <p class="text-xs text-gray-600">Member since 2023</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">"The community at Iron Valley is unmatched. I've never felt stronger, mentally and physically. The Flow State class changed my life."</p>
+        </div>
+        <div class="glass-card p-6 w-72 shrink-0">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full img-placeholder overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p class="font-semibold text-sm">David R.</p>
+              <p class="text-xs text-gray-600">Member since 2025</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">"Came for the equipment, stayed for the culture. Beast Mode at 6 AM is brutal and beautiful. Down 15 lbs of fat, up 10 lbs of muscle."</p>
+        </div>
+        <div class="glass-card p-6 w-72 shrink-0">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full img-placeholder overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p class="font-semibold text-sm">Maya T.</p>
+              <p class="text-xs text-gray-600">Member since 2024</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">"I tried five gyms before Iron Valley. Nothing compares. The coaching quality and equipment are world-class. This is my second home."</p>
+        </div>
+        <div class="glass-card p-6 w-72 shrink-0">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full img-placeholder overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p class="font-semibold text-sm">Alex W.</p>
+              <p class="text-xs text-gray-600">Member since 2025</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">"Personal training with Marcus took my squat from 185 to 315 in 6 months. The programming is scientific, the atmosphere is electric."</p>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="glass-card p-6 w-72 shrink-0">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full img-placeholder overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p class="font-semibold text-sm">James K.</p>
+              <p class="text-xs text-gray-600">Member since 2024</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">"Lost 30 lbs in 4 months. The trainers here don't just coach — they transform lives. Best decision I ever made."</p>
+        </div>
+        <div class="glass-card p-6 w-72 shrink-0">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full img-placeholder overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p class="font-semibold text-sm">Priya M.</p>
+              <p class="text-xs text-gray-600">Member since 2023</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">"The community at Iron Valley is unmatched. I've never felt stronger, mentally and physically. The Flow State class changed my life."</p>
+        </div>
+        <div class="glass-card p-6 w-72 shrink-0">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full img-placeholder overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p class="font-semibold text-sm">David R.</p>
+              <p class="text-xs text-gray-600">Member since 2025</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">"Came for the equipment, stayed for the culture. Beast Mode at 6 AM is brutal and beautiful. Down 15 lbs of fat, up 10 lbs of muscle."</p>
+        </div>
+        <div class="glass-card p-6 w-72 shrink-0">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full img-placeholder overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p class="font-semibold text-sm">Maya T.</p>
+              <p class="text-xs text-gray-600">Member since 2024</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">"I tried five gyms before Iron Valley. Nothing compares. The coaching quality and equipment are world-class. This is my second home."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PRICING ═══ -->
+  <section id="pricing" class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-16" data-animate="fade-up">
+        <div class="section-divider mx-auto"></div>
+        <h2 class="text-5xl md:text-7xl font-bold tracking-tight mb-4" style="font-family:var(--font-heading)">
+          SIMPLE <span class="gradient-text">PRICING</span>
+        </h2>
+        <p class="text-gray-500 max-w-lg mx-auto text-lg">
+          No hidden fees. No contracts that trap you. Just results.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+        <!-- Basic -->
+        <div class="glass-card p-8 flex flex-col" data-animate="fade-up">
+          <p class="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-2">Starter</p>
+          <div class="mb-6">
+            <span class="text-5xl font-bold" style="font-family:var(--font-heading)">$29</span>
+            <span class="text-gray-500 text-sm">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8 flex-1">
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Gym floor access
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Locker room & showers
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              5 group classes / month
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-gray-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+              Personal training
+            </li>
+          </ul>
+          <a href="#cta" class="btn-outline w-full text-center py-3 rounded-full text-sm font-semibold">Get Started</a>
+        </div>
+
+        <!-- Popular -->
+        <div class="glass-card p-8 flex flex-col pricing-popular relative" data-animate="fade-up" data-delay="100">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-500 text-black text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">Most Popular</span>
+          <p class="text-sm font-semibold uppercase tracking-widest text-orange-400 mb-2">Pro</p>
+          <div class="mb-6">
+            <span class="text-5xl font-bold" style="font-family:var(--font-heading)">$59</span>
+            <span class="text-gray-500 text-sm">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8 flex-1">
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Everything in Starter
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Unlimited group classes
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              2 PT sessions / month
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Nutrition guide
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Guest passes (2/mo)
+            </li>
+          </ul>
+          <a href="#cta" class="btn-shimmer w-full text-center py-3 rounded-full text-sm font-bold text-black">Get Started</a>
+        </div>
+
+        <!-- Elite -->
+        <div class="glass-card p-8 flex flex-col" data-animate="fade-up" data-delay="200">
+          <p class="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-2">Elite</p>
+          <div class="mb-6">
+            <span class="text-5xl font-bold" style="font-family:var(--font-heading)">$99</span>
+            <span class="text-gray-500 text-sm">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8 flex-1">
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Everything in Pro
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              8 PT sessions / month
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Custom meal plans
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Recovery & massage
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Priority class booking
+            </li>
+          </ul>
+          <a href="#cta" class="btn-outline w-full text-center py-3 rounded-full text-sm font-semibold">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALLERY / FACILITIES ═══ -->
+  <section class="py-20 md:py-28 bg-[#0c0c0c] border-y border-[#1f1f1f]">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-16" data-animate="fade-up">
+        <div class="section-divider mx-auto"></div>
+        <h2 class="text-5xl md:text-7xl font-bold tracking-tight mb-4" style="font-family:var(--font-heading)">
+          TOUR THE <span class="gradient-text">ARENA</span>
+        </h2>
+        <p class="text-gray-500 max-w-lg mx-auto text-lg">
+          12,000 sq ft of premium training space. Built for those who demand the best.
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="img-placeholder rounded-xl overflow-hidden aspect-square md:col-span-2 md:row-span-2" data-animate="fade-up">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=800&fit=crop" alt="Main gym floor" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy" />
+        </div>
+        <div class="img-placeholder rounded-xl overflow-hidden aspect-square" data-animate="fade-up" data-delay="100">
+          <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=400&h=400&fit=crop" alt="Free weights" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy" />
+        </div>
+        <div class="img-placeholder rounded-xl overflow-hidden aspect-square" data-animate="fade-up" data-delay="200">
+          <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=400&h=400&fit=crop" alt="Cardio equipment" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy" />
+        </div>
+        <div class="img-placeholder rounded-xl overflow-hidden aspect-square" data-animate="fade-up" data-delay="150">
+          <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=400&fit=crop" alt="Boxing ring" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy" />
+        </div>
+        <div class="img-placeholder rounded-xl overflow-hidden aspect-square" data-animate="fade-up" data-delay="250">
+          <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=400&h=400&fit=crop" alt="Yoga studio" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section id="cta" class="relative py-24 md:py-36 overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(249,115,22,.08), rgba(251,191,36,.03), transparent 60%);"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-orange-500/5 blur-3xl"></div>
+    </div>
+    <div class="relative z-10 max-w-3xl mx-auto px-4 md:px-8 text-center" data-animate="fade-up">
+      <div class="section-divider mx-auto"></div>
+      <h2 class="text-5xl md:text-7xl font-bold tracking-tight mb-6" style="font-family:var(--font-heading)">
+        READY TO <span class="gradient-text">TRANSFORM?</span>
+      </h2>
+      <p class="text-lg text-gray-400 max-w-xl mx-auto mb-10 leading-relaxed">
+        Your first session is free. No commitment. No pressure. Just show up and see what Iron Valley feels like.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#" class="btn-shimmer px-10 py-4 rounded-full text-base font-bold text-black tracking-wide text-lg">
+          CLAIM FREE SESSION
+        </a>
+        <a href="tel:+1234567890" class="btn-outline px-10 py-4 rounded-full text-base font-medium text-white">
+          CALL US
+        </a>
+      </div>
+      <p class="text-sm text-gray-600 mt-6">No credit card required • Cancel anytime • 24/7 access</p>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="border-t border-[#1f1f1f] py-16">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div class="lg:col-span-2">
+          <a href="#" class="text-2xl font-bold tracking-tight" style="font-family:var(--font-heading)">
+            IRON<span class="text-orange-500">VALLEY</span>
+          </a>
+          <p class="text-gray-500 text-sm mt-3 max-w-sm leading-relaxed">
+            12,000 sq ft of iron, sweat, and community. Where ordinary becomes extraordinary.
+          </p>
+          <div class="flex gap-4 mt-5">
+            <a href="#" class="w-10 h-10 rounded-full bg-[#1f1f1f] flex items-center justify-center hover:bg-orange-500/20 transition-colors">
+              <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-[#1f1f1f] flex items-center justify-center hover:bg-orange-500/20 transition-colors">
+              <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-[#1f1f1f] flex items-center justify-center hover:bg-orange-500/20 transition-colors">
+              <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-widest mb-4">Quick Links</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#classes" class="text-sm text-gray-500 hover:text-white transition-colors">Classes</a></li>
+            <li><a href="#trainers" class="text-sm text-gray-500 hover:text-white transition-colors">Trainers</a></li>
+            <li><a href="#schedule" class="text-sm text-gray-500 hover:text-white transition-colors">Schedule</a></li>
+            <li><a href="#pricing" class="text-sm text-gray-500 hover:text-white transition-colors">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-widest mb-4">Contact</h4>
+          <ul class="space-y-2.5">
+            <li class="text-sm text-gray-500">123 Iron Street, NY</li>
+            <li><a href="tel:+1234567890" class="text-sm text-gray-500 hover:text-white transition-colors">+1 (234) 567-890</a></li>
+            <li><a href="mailto:hello@ironvalley.com" class="text-sm text-gray-500 hover:text-white transition-colors">hello@ironvalley.com</a></li>
+            <li class="text-sm text-gray-500">Mon-Sat: 5AM - 11PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-[#1f1f1f] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-gray-600">© 2026 Iron Valley. All rights reserved.</p>
+        <p class="text-xs text-gray-600">Built with grit. Powered by community.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════════════════════════ -->
+  <!-- JAVASCRIPT -->
+  <script>
+    /* ── Scroll Progress ── */
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = progress + '%';
+
+      // Navbar background
+      const nav = document.getElementById('navbar');
+      if (scrollTop > 60) nav.classList.add('nav-scrolled');
+      else nav.classList.remove('nav-scrolled');
+    });
+
+    /* ── Cursor Glow ── */
+    const cursorGlow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+
+    /* ── Hero Particles Canvas ── */
+    (function initParticles() {
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let w, h;
+      let mouse = { x: 0, y: 0 };
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const PARTICLE_COUNT = 120;
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          size: Math.random() * 2 + 1,
+          alpha: Math.random() * 0.5 + 0.1,
+          baseAlpha: Math.random() * 0.5 + 0.1,
+        });
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        for (let p of particles) {
+          // Mouse influence
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 200) {
+            p.vx -= dx * 0.00005;
+            p.vy -= dy * 0.00005;
+          }
+          // Damping
+          p.vx *= 0.99;
+          p.vy *= 0.99;
+          // Move
+          p.x += p.vx;
+          p.y += p.vy;
+          // Wrap
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+          // Edge fade
+          const edgeDist = Math.min(p.x, w - p.x, p.y, h - p.y);
+          p.alpha = p.baseAlpha * Math.min(1, edgeDist / 50) * 0.6;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(249, 115, 22, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    /* ── Number Counter ── */
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.count);
+          if (!target) return;
+          let current = 0;
+          const increment = Math.ceil(target / 60);
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              el.textContent = target.toLocaleString();
+              clearInterval(timer);
+            } else {
+              el.textContent = current.toLocaleString();
+            }
+          }, 30);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+    /* ── Scroll Animation (BlurFade) ── */
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const delay = parseInt(el.dataset.delay) || 0;
+          el.style.transition = `all 0.5s cubic-bezier(.16,1,.3,1) ${delay}ms`;
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+          el.style.filter = 'blur(0px)';
+          scrollObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.1, margin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('[data-animate="fade-up"]').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.filter = 'blur(4px)';
+      scrollObserver.observe(el);
+    });
+
+    /* ── Smooth anchor scroll ── */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        const href = anchor.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    console.log('%c IRON VALLEY ', 'background:#f97316;color:#000;font-size:16px;font-weight:bold;padding:4px 8px;');
+    console.log('%c Where Strength Meets Grit ', 'color:#f97316;font-size:12px;');
+  </script>
+</body>
+</html>
